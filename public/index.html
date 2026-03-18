@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Config PromptCategories 管理</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>PromptCategories 配置管理</h1>
+    <p class="subtitle">在这里可以查看 / 新增 / 编辑 / 删除 <code>config.json</code> 中的 <code>promptCategories</code> 项</p>
+  </header>
+
+  <main>
+    <section class="card" id="listSection">
+      <h2>当前分类列表</h2>
+      <div id="alert" class="alert" hidden></div>
+      <table id="categoriesTable">
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Value</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="addSection">
+      <h2>新增 promptCategory</h2>
+      <form id="addForm">
+        <label>
+          Key
+          <input id="newKey" name="key" required />
+        </label>
+        <label>
+          Value
+          <textarea id="newValue" name="value" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="primary">新增</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <small>本页面通过本地 Express 服务提供，修改会直接写入 <code>config.json</code>。</small>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
